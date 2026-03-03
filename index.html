@@ -1,87 +1,80 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>DJ Pad</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-        body {
-            background: #111;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            font-family: Arial;
-        }
-
-        .pad-container {
-            display: grid;
-            grid-template-columns: repeat(3, 100px);
-            gap: 20px;
-        }
-
-        .pad {
-            width: 100px;
-            height: 100px;
-            border-radius: 15px;
-            border: none;
-            font-size: 18px;
-            font-weight: bold;
-            color: white;
-            cursor: pointer;
-            transition: 0.1s;
-        }
-
-        .pad:active {
-            transform: scale(0.9);
-            box-shadow: 0 0 25px white;
-        }
-
-        .pad1 { background: #ff3b3b; }
-        .pad2 { background: #ff9f1c; }
-        .pad3 { background: #2ec4b6; }
-        .pad4 { background: #3a86ff; }
-        .pad5 { background: #8338ec; }
-        .pad6 { background: #ff006e; }
-        .pad7 { background: #06d6a0; }
-        .pad8 { background: #ef476f; }
-        .pad9 { background: #ffd166; }
-    </style>
+  <meta charset="UTF-8">
+  <title>DJ Pad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #1a1a1a;
+      color: white;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #ff69b4;
+    }
+    .pad {
+      display: grid;
+      grid-template-columns: repeat(3, 120px);
+      grid-gap: 15px;
+      justify-content: center;
+    }
+    button {
+      padding: 30px;
+      font-size: 18px;
+      border-radius: 15px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      transition: transform 0.1s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    #stop {
+      margin-top: 30px;
+      background-color: red;
+    }
+  </style>
 </head>
-
 <body>
+  <h1>SOUND SYSTEM NG MGA POGI</h1>
 
-<div class="pad-container">
-    <button class="pad pad1" onclick="playSound('s1')">1</button>
-    <button class="pad pad2" onclick="playSound('s2')">2</button>
-    <button class="pad pad3" onclick="playSound('s3')">3</button>
-    <button class="pad pad4" onclick="playSound('s4')">4</button>
-    <button class="pad pad5" onclick="playSound('s5')">5</button>
-    <button class="pad pad6" onclick="playSound('s6')">6</button>
-    <button class="pad pad7" onclick="playSound('s7')">7</button>
-    <button class="pad pad8" onclick="playSound('s8')">8</button>
-    <button class="pad pad9" onclick="playSound('s9')">9</button>
-</div>
+  <div class="pad">
+    <button onclick="playSound('Riser - Sound Effect (Free).mp3')">Sound 1</button>
+    <button onclick="playSound('Sound2.mp3')">Sound 2</button>
+    <button onclick="playSound('Sound3.mp3')">Sound 3</button>
+    <button onclick="playSound('Sound4.mp3')">Sound 4</button>
+    <button onclick="playSound('Sound5.mp3')">Sound 5</button>
+    <button onclick="playSound('Sound6.mp3')">Sound 6</button>
+    <button onclick="playSound('Sound7.mp3')">Sound 7</button>
+    <button onclick="playSound('Sound8.mp3')">Sound 8</button>
+    <button onclick="playSound('Sound9.mp3')">Sound 9</button>
+  </div>
 
-<!-- AUDIO FILES -->
-<audio id="s1" src="Riser - Sound Effect (Free).mp3"></audio>
-<audio id="s2" src="sound2.mp3"></audio>
-<audio id="s3" src="sound3.mp3"></audio>
-<audio id="s4" src="sound4.mp3"></audio>
-<audio id="s5" src="sound5.mp3"></audio>
-<audio id="s6" src="sound6.mp3"></audio>
-<audio id="s7" src="sound7.mp3"></audio>
-<audio id="s8" src="sound8.mp3"></audio>
-<audio id="s9" src="sound9.mp3"></audio>
+  <button id="stop" onclick="stopSound()">STOP</button>
 
-<script>
-function playSound(id) {
-    var audio = document.getElementById(id);
-    audio.currentTime = 0;
-    audio.play();
-}
-</script>
+  <script>
+    let currentAudio;
 
+    function playSound(file) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      currentAudio = new Audio(file);
+      currentAudio.play();
+    }
+
+    function stopSound() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+    }
+  </script>
 </body>
 </html>
